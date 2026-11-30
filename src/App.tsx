@@ -66,11 +66,18 @@ export const App: React.FC = () => {
     };
   }, []);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [view]);
+
   const handleSwitchToAdmin = () => {
     try { sessionStorage.removeItem('turfflow_active_view'); } catch {}
     const currentParams = new URLSearchParams(window.location.search);
     currentParams.set('admin', 'true');
     window.history.pushState({}, '', `?${currentParams.toString()}`);
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     setView('admin');
   };
 

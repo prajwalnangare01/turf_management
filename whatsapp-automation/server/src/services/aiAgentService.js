@@ -379,12 +379,32 @@ export class AiAgentService {
     }
 
     // 1. GLOBAL GREETING / RESET COMMANDS
+    const activeCourtsForGreeting = store.getCourts().filter(c => c.status === 'active');
+    const hasSpecificBookingDetails = Boolean(
+      this.parseTime(text) ||
+      this.parseDate(text, true) ||
+      this.resolveSportFromInput(text) ||
+      this.resolveCourt(text, activeCourtsForGreeting, false) ||
+      /\b(available|availability|show|check|my booking|cancel|reschedule|price|rate|location|address|rule)\b/i.test(lower)
+    );
+    const isGreetingPrefix = (
+      lower.startsWith('hi ') ||
+      lower.startsWith('hi!') ||
+      lower.startsWith('hi,') ||
+      lower.startsWith('hello ') ||
+      lower.startsWith('hello!') ||
+      lower.startsWith('hello,') ||
+      lower.startsWith('hey ') ||
+      lower.startsWith('hey!') ||
+      lower.startsWith('hey,') ||
+      lower.startsWith('namaste ')
+    );
     const isGreetingOrReset = (
       /^(hi|hello|hey|hii|heyy|yo|namaste|hlo|hola|start|menu|options|help|0)$/i.test(lower) ||
       lower.startsWith('good morning') ||
       lower.startsWith('good evening') ||
       lower.startsWith('good afternoon') ||
-      ((lower.startsWith('hi ') || lower.startsWith('hello ') || lower.startsWith('hey ') || lower.startsWith('namaste ')) && text.length <= 25)
+      (isGreetingPrefix && (text.length <= 25 || !hasSpecificBookingDetails))
     );
 
     if (isGreetingOrReset) {

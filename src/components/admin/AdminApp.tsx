@@ -74,6 +74,12 @@ export const AdminApp: React.FC<AdminAppProps> = ({ onSwitchToCustomer }) => {
     }
   }, []);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [currentAdmin?.id]);
+
   const handleLogout = () => {
     AuthService.logout();
     setCurrentAdmin(null);

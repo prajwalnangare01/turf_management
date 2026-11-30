@@ -11,6 +11,7 @@ import { CustomerProfilePage } from './CustomerProfilePage';
 import { VenueInfoAndPoliciesPage, PolicySection } from './VenueInfoAndPoliciesPage';
 import { TurfSelectionCard } from './TurfSelectionCard';
 import { HoldSummaryBar } from './HoldSummaryBar';
+import { FloatingWhatsAppButton } from './FloatingWhatsAppButton';
 import { Footer } from '../common/Footer';
 import { SlotGrid } from './SlotGrid';
 import { CheckoutModal } from './CheckoutModal';
@@ -691,26 +692,38 @@ export const CustomerApp: React.FC<CustomerAppProps> = ({ onSwitchToAdmin }) => 
   // If customer is viewing Profile page
   if (customerView === 'profile' && currentCustomer) {
     return (
-      <CustomerProfilePage
-        currentCustomer={currentCustomer}
-        onBackToBooking={() => setCustomerView('booking')}
-        onLogout={handleCustomerLogout}
-        onUpdateCustomer={(updated) => setCurrentCustomer(updated)}
-        onNavigateToPolicies={(sec) => {
-          if (sec) setInitialPolicySection(sec);
-          setCustomerView('policies');
-        }}
-      />
+      <>
+        <CustomerProfilePage
+          currentCustomer={currentCustomer}
+          onBackToBooking={() => setCustomerView('booking')}
+          onLogout={handleCustomerLogout}
+          onUpdateCustomer={(updated) => setCurrentCustomer(updated)}
+          onNavigateToPolicies={(sec) => {
+            if (sec) setInitialPolicySection(sec);
+            setCustomerView('policies');
+          }}
+        />
+        <FloatingWhatsAppButton
+          venueName={venue.name}
+          contactPhone={venue.contact_phone}
+        />
+      </>
     );
   }
 
   // If customer is viewing Venue Info & Policies page
   if (customerView === 'policies') {
     return (
-      <VenueInfoAndPoliciesPage
-        initialSection={initialPolicySection}
-        onBackToBooking={() => setCustomerView('booking')}
-      />
+      <>
+        <VenueInfoAndPoliciesPage
+          initialSection={initialPolicySection}
+          onBackToBooking={() => setCustomerView('booking')}
+        />
+        <FloatingWhatsAppButton
+          venueName={venue.name}
+          contactPhone={venue.contact_phone}
+        />
+      </>
     );
   }
 
@@ -1086,6 +1099,13 @@ export const CustomerApp: React.FC<CustomerAppProps> = ({ onSwitchToAdmin }) => 
           setCustomerView('policies');
         }}
         onSwitchToAdmin={onSwitchToAdmin}
+        hasActiveHold={selectedSlots.length > 0}
+      />
+
+      {/* Floating WhatsApp Quick Booking Button */}
+      <FloatingWhatsAppButton
+        venueName={venue.name}
+        contactPhone={venue.contact_phone}
         hasActiveHold={selectedSlots.length > 0}
       />
 
