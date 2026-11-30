@@ -58,7 +58,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $json.customerPhone.replace('+', '') }}\",\n  \"type\": \"text\",\n  \"text\": {\n    \"body\": \"⏰ *MATCH REMINDER — Kick-off in ~2 Hours!* ⏰\\n━━━━━━━━━━━━━━━━━━━━━━━━━\\nHey \" + $json.customerName + \"! Your match starts at *\" + $json.startTime + \"* today.\\n🏟️ *Court:* \" + $json.courtName + \"\\n🎟️ *Ref:* `\" + $json.bookingRef + \"`\\n📍 *Location:* TurfFlow Arena, Pune\\n🗺️ *Maps:* https://maps.google.com/?q=18.5204,73.8567\\n\\nFresh bibs and footballs are ready at the dugout. Have an awesome match! ⚽🔥\"\n  }\n}"
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $json.customerPhone.replace('+', '') }}\",\n  \"type\": \"text\",\n  \"text\": {\n    \"body\": \"⏰ *MATCH REMINDER — Kick-off in ~2 Hours!* ⏰\\n━━━━━━━━━━━━━━━━━━━━\\nHey \" + $json.customerName + \"! Your match starts at *\" + $json.startTime + \"* today.\\n🏟️ *Court:* \" + $json.courtName + \"\\n🎟️ *Ref:* `\" + $json.bookingRef + \"`\\n📍 *Location:* TurfFlow Arena, Pune\\n🗺️ *Maps:* https://maps.google.com/?q=18.5204,73.8567\\n\\nFresh bibs and footballs are ready at the dugout. Have an awesome match! ⚽🔥\"\n  }\n}"
       },
       "id": "node-send-reminder-wa",
       "name": "Send Match Reminder on WhatsApp",

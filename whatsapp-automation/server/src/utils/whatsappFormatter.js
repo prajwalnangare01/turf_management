@@ -72,7 +72,7 @@ export class WhatsAppFormatter {
     if (sport) {
       out += `Sport: *${sport.icon} ${sport.name}*\n`;
     }
-    out += `━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+    out += `━━━━━━━━━━━━━━━━━━━━\n\n`;
 
     let totalAvailable = 0;
 
@@ -102,7 +102,7 @@ export class WhatsAppFormatter {
         `👉 Reply *1* to select another date, or reply *menu* for main options.\n`;
     } else {
       const exampleCourt = courts[0]?.court_name?.split(/[—–\-]/)[0].trim() || 'Turf A';
-      out += `━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+      out += `━━━━━━━━━━━━━━━━━━━━\n`;
       out += `💡 *To book:* Just reply with the court name and time (e.g., *"Book ${exampleCourt} at 7:00 PM"*).\n`;
       out += `⚡ Slots are reserved in real-time with a 5-min payment hold.`;
     }
@@ -120,12 +120,12 @@ export class WhatsAppFormatter {
     const end12 = this.formatTime(booking.end_time);
 
     return `💳 *RESERVATION PENDING PAYMENT*\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `🏟️ *Court:* ${booking.court_name}\n` +
       `📅 *Date:* ${formattedDate}\n` +
       `⏰ *Time:* ${start12} — ${end12}\n` +
       `💰 *Total Amount:* ₹${booking.total_amount}\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `⏳ *Slot Locked for 5 Minutes!*\n` +
       `Please complete payment below to guarantee your reservation:\n\n` +
       `👉 *Pay via Razorpay UPI / Card:*\n${payment.payment_url}\n\n` +
@@ -141,7 +141,7 @@ export class WhatsAppFormatter {
       return `ℹ️ You have no pending or upcoming bookings.\n_(Completed and cancelled bookings are hidden to keep your chat clean)._\n\n👉 Reply *1* or *"Book Turf"* to reserve your slot! ⚽🏏`;
     }
 
-    let out = `📋 *YOUR ACTIVE & PENDING BOOKINGS*\n━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+    let out = `📋 *YOUR ACTIVE & PENDING BOOKINGS*\n━━━━━━━━━━━━━━━━━━━━\n\n`;
     for (const b of bookings) {
       const isConfirmed = b.status === 'confirmed';
       const otpCode = WhatsAppFormatter.getBookingGatePassOtp(b);
@@ -170,7 +170,7 @@ export class WhatsAppFormatter {
         const payKey = b.id || b.booking_ref;
         out += `👉 *Complete Payment:* ${baseUrl}/pay/${payKey}\n`;
       }
-      out += `─────────────────────────\n`;
+      out += `────────────────────\n`;
     }
     out += `\n💡 _Completed & past matches are automatically hidden._`;
     return out;
@@ -181,7 +181,7 @@ export class WhatsAppFormatter {
    */
   static formatVenueInfo(venue, courts) {
     let out = `🏟️ *WELCOME TO ${venue.name.toUpperCase()}* 🏟️\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `📍 *Address:* ${venue.address}\n` +
       `🗺️ *Map:* ${venue.location_url || venue.google_maps_link}\n` +
       `📞 *Helpdesk:* ${venue.contact_phone}\n` +

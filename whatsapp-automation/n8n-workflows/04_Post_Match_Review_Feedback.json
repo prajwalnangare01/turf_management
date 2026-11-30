@@ -58,7 +58,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $json.customerPhone.replace('+', '') }}\",\n  \"type\": \"text\",\n  \"text\": {\n    \"body\": \"⭐ *HOW WAS YOUR MATCH?* ⭐\\n━━━━━━━━━━━━━━━━━━━━━━━━━\\nHey \" + $json.customerName + \"! Hope your game on \" + $json.courtName + \" was thrilling!\\n\\nHow would you rate your pitch & lighting experience today?\\n\\n⭐ 5 - Excellent\\n⭐ 4 - Good\\n⭐ 3 - Average\\n⭐ 1-2 - Needs Improvement\\n\\nReply with your rating number or any feedback! As a thank you, use code *TURFPLAY10* for 10% off your next match. 🏆\"\n  }\n}"
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $json.customerPhone.replace('+', '') }}\",\n  \"type\": \"text\",\n  \"text\": {\n    \"body\": \"⭐ *HOW WAS YOUR MATCH?* ⭐\\n━━━━━━━━━━━━━━━━━━━━\\nHey \" + $json.customerName + \"! Hope your game on \" + $json.courtName + \" was thrilling!\\n\\nHow would you rate your pitch & lighting experience today?\\n\\n⭐ 5 - Excellent\\n⭐ 4 - Good\\n⭐ 3 - Average\\n⭐ 1-2 - Needs Improvement\\n\\nReply with your rating number or any feedback! As a thank you, use code *TURFPLAY10* for 10% off your next match. 🏆\"\n  }\n}"
       },
       "id": "node-send-feedback-wa",
       "name": "Send Feedback Prompt on WhatsApp",

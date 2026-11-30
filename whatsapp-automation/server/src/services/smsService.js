@@ -152,13 +152,13 @@ export class SmsService {
     // 4. Fallback / Dev Simulation Mode
     console.log(
       `\n💬 [SMS SIMULATION OUTBOUND]\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `To:       +91${cleanDigits}\n` +
       `Sender:   ${activeSenderId}\n` +
       `Code:     ${otpCode || 'N/A'}\n` +
       `Route:    ${route.toUpperCase()}\n` +
       `Message:  ${cleanMessage}\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n`
+      `━━━━━━━━━━━━━━━━━━━━\n`
     );
 
     return {

@@ -269,7 +269,7 @@ export class AiAgentService {
       `1️⃣ *Book Turf*\n` +
       `2️⃣ *Show available slots for today*\n` +
       `3️⃣ *Show my bookings*\n\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `👉 _Reply *1*, *2*, or *3* to choose!_`;
   }
 
@@ -278,11 +278,11 @@ export class AiAgentService {
    */
   static getDateSelectionPrompt() {
     return `📅 *Select Date for Booking:*\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `1️⃣ *Today*\n` +
       `2️⃣ *Tomorrow*\n` +
       `3️⃣ *Any other date* (must be in next 10 days)\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `👉 _Reply *1* for Today, *2* for Tomorrow, or *3* for another date._`;
   }
 
@@ -313,9 +313,9 @@ export class AiAgentService {
     }).join('\n');
 
     return `🏆 *Select Sport for ${formattedDate}:*\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `${sportLines}\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `👉 _Reply with the number (e.g. *1*) or sport name._\n` +
       `_(Or reply *date* to change date, or *menu* for main options)_`;
   }
@@ -1040,13 +1040,13 @@ export class AiAgentService {
       if (!isExplicitConfirmation) {
         const refundCalc = BookingService.calculateRefund(booking);
         return {
-          reply: `⚠️ *Cancellation Policy & Refund Terms:*\n━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+          reply: `⚠️ *Cancellation Policy & Refund Terms:*\n━━━━━━━━━━━━━━━━━━━━\n` +
             `🎟️ *Booking Ref:* \`${bookingRef}\`\n` +
             `🏟️ *Court:* ${booking.court_name}\n` +
             `📅 *Match Date:* ${WhatsAppFormatter.formatDate(booking.booking_date)} (${WhatsAppFormatter.formatTime(booking.start_time)} — ${WhatsAppFormatter.formatTime(booking.end_time)})\n` +
             `💰 *Original Paid:* ₹${booking.total_amount}\n` +
             `💸 *Refund Amount:* *₹${refundCalc.refundAmount}* (${refundCalc.refundPct}% tier, ${refundCalc.hoursRemaining} hrs notice)\n` +
-            `⏱️ *Processing Timeline:* 5-7 business days\n━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+            `⏱️ *Processing Timeline:* 5-7 business days\n━━━━━━━━━━━━━━━━━━━━\n\n` +
             `Are you sure you want to cancel? To proceed with cancellation, please reply:\n` +
             `👉 *"CONFIRM CANCEL ${bookingRef}"*`,
           action: 'cancel_confirmation_prompt',

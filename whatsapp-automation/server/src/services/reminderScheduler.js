@@ -80,14 +80,14 @@ export class ReminderScheduler {
           const court = store.getCourts().find(c => c.id === booking.court_id);
           const otpCode = WhatsAppFormatter.getBookingGatePassOtp(booking);
           const waMessage = `⏰ *MATCHDAY REMINDER (1 HOUR TO KICKOFF)* ⏰\n` +
-            `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
             `Hi ${booking.customer_name || 'Player'}, your pitch reservation starts in 1 hour!\n\n` +
             `🏟️ *Court:* ${court?.name || 'Pitch'}\n` +
             `📅 *Date:* ${WhatsAppFormatter.formatDate(booking.booking_date)}\n` +
             `⏰ *Time:* ${WhatsAppFormatter.formatTime(booking.start_time)} — ${WhatsAppFormatter.formatTime(booking.end_time)}\n` +
             `🔑 *Gate Pass OTP:* *${otpCode}*\n` +
             `📍 *Address:* ${venue.address}\n` +
-            `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
             `Please arrive 10 minutes early. Turf shoes with rubber soles only!`;
 
           NotificationService.sendWhatsAppMessage(booking.customer_phone, waMessage, {

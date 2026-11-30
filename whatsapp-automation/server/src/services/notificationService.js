@@ -50,7 +50,7 @@ export class NotificationService {
           : (booking.formatted_slots && !booking.formatted_slots.includes('undefined') && booking.formatted_slots.trim() !== '–' ? booking.formatted_slots : 'Time slot confirmed'));
 
     const message = `✅ *PAYMENT CONFIRMED — TURFFLOW ARENA* ✅\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `🎉 *Payment Received & Booking Confirmed!*\n\n` +
       `🔑 *Gate Check-in OTP:* *${otpCode}*\n` +
       `🏟️ *Court:* ${court?.name || 'Main Turf'}\n` +
@@ -58,10 +58,10 @@ export class NotificationService {
       `📅 *Date:* ${WhatsAppFormatter.formatDate(booking.booking_date)}\n` +
       `⏰ *Time:* ${slotTimeStr}\n` +
       `💰 *Amount Paid:* ₹${booking.total_order_amount || booking.total_amount || 0} (via Razorpay UPI)\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `📍 *Venue Address:* ${venue.address}\n` +
       `🗺️ *Google Maps:* ${venue.google_maps_link}\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `📄 *Your official PDF Gate Pass & Payment Receipt is attached below!* Show the PDF or your 4-digit OTP *${otpCode}* at the gate.\n\n` +
       `⚠️ *Pitch Rules:* Turf shoes only (no metal spikes). Please arrive 10 mins early.\n\n` +
       `Need to reschedule or cancel? Just reply *"Manage booking"* anytime!`;
@@ -98,11 +98,11 @@ export class NotificationService {
       : `ℹ️ *Refund:* ₹0 (Cancelled under 6 hours notice window).`;
 
     const message = `❌ *BOOKING CANCELLED*\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `🎟️ *Ref:* \`${booking.booking_ref}\`\n` +
       `📅 *Original Date:* ${WhatsAppFormatter.formatDate(booking.booking_date)} @ ${WhatsAppFormatter.formatTime(booking.start_time)}\n` +
       `${refundInfo}\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `Hope to see you back on the field soon! Message us anytime to book another slot.`;
 
     return this.sendWhatsAppMessage(booking.customer_phone, message, {
@@ -120,7 +120,7 @@ export class NotificationService {
     const court = store.getCourts().find(c => c.id === booking.court_id);
 
     const message = `⏰ *MATCH REMINDER — In 2 Hours!* ⏰\n` +
-      `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
       `Hey ${booking.customer_name}! Your game starts soon.\n` +
       `🏟️ *Court:* ${court?.name}\n` +
       `⏰ *Kick-off:* ${WhatsAppFormatter.formatTime(booking.start_time)} today (${WhatsAppFormatter.formatDate(booking.booking_date)})\n` +

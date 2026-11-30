@@ -84,13 +84,13 @@ Reply with the court name and timing you prefer to reserve it right away! ⚽"
 **User**: "Let's do Turf A at 8pm"
 **Agent**: *(Calls `lock_and_book_slot(court_id='crt-001', date='2026-11-05', start_time='20:00', ...)`)*
 "💳 *Slot Reserved (5-Minute Hold)*
-━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━
 🎟️ *Ref:* `TRF-20261105-8346`
 🏟️ *Court:* Turf A — FIFA 5-a-side Synthetic
 📅 *Date:* 2026-11-05
 ⏰ *Time:* 20:00 — 21:00 (60 mins)
 💰 *Total Amount:* ₹1,800
-━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━
 ⏳ *Your slot is held for 5 minutes!* Please complete payment to confirm:
 
 👉 *Pay with Razorpay / UPI:*
